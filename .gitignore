@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+.dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Runtime / secrets
+authorized_plates.txt
+config.yaml
+logs/
+*.log
+
+# Large model binaries (see models/README.md)
+models/*.tflite
+
+# Local tooling metadata
+.retro-git/
