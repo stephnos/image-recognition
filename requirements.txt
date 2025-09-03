@@ -1,0 +1,3 @@
+# Install: pip install -e ".[dev]"  (see pyproject.toml for Pi extras)
+
+-e .[dev]
