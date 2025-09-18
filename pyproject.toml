@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "garage-opener"
+version = "0.1.0"
+description = "Raspberry Pi garage opener — motion, car detection, plate check"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.24",
+    "Pillow>=10.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+]
+pi = [
+    "tflite-runtime>=2.14; platform_machine == 'aarch64'",
+    "gpiozero>=2.0",
+    "RPi.GPIO>=0.7",
+    "picamera2>=0.3; platform_machine == 'aarch64'",
+    "pytesseract>=0.3",
+]
+# EasyOCR is optional and heavy; enable only if pytesseract accuracy is insufficient.
+pi-ocr = [
+    "easyocr>=1.7",
+]
+
+[project.scripts]
+garage-opener = "garage_opener.main:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
