@@ -1,0 +1,5 @@
+# One plate per line. Copy to authorized_plates.txt and add yours.
+# Do not commit authorized_plates.txt.
+
+EXAMPLE1
+EXAMPLE2
