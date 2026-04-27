@@ -1,0 +1,32 @@
+# Copy to config.yaml on the Pi.
+
+log_level: INFO
+log_file: logs/garage_opener.log
+
+motion_pin: 4
+relay_pin: 26
+relay_pulse_seconds: 2.0
+
+camera:
+  backend: picamera2  # picamera2 | picamera
+  resolution: [640, 480]
+
+model_path: models/detect.tflite
+labels_path: models/coco_labels.txt
+detection_threshold: 0.4
+vehicle_labels:
+  - car
+  - truck
+
+allowlist_path: authorized_plates.txt
+lpr_engine: tesseract  # tesseract | easyocr
+
+# Normalized crop where plates appear in your driveway view (optional)
+# plate_roi: [0.2, 0.5, 0.8, 0.95]
+
+min_confirm_frames: 3
+frame_interval_seconds: 0.5
+
+auto_close: true
+close_delay_seconds: 60
+poll_interval_seconds: 10.0
